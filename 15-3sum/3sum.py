@@ -1,25 +1,36 @@
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
-        res = []
+        #-4,-1,-1,0,1,2
+        #    l  m   r  
+        #       0>sum->move r;0<sum->move l
+
+        ##using three pointer
+        ##outer loop + inner while loop
         nums.sort()
-        for i in range(0,len(nums)-2):
+        ans = []
+        for i in range(len(nums)-2):
+            ##skip
             if i>0 and nums[i] == nums[i-1]:
                 continue
-
-            j = i+1
-            k = len(nums)-1
-            while j<k:
-                triplet_sum = nums[i]+nums[j]+nums[k]
-                if triplet_sum>0:
-                    k-=1
-                elif triplet_sum<0:
-                    j+=1
+            
+            #init l and r(based on order i<l<r,otherwise infinite loop)
+            l,r = i+1,len(nums)-1 
+            while l<r:
+                curr_sm = nums[r]+nums[l]+nums[i]
+                if curr_sm<0:
+                    l+=1
+                elif curr_sm>0:
+                    r-=1
                 else:
-                    res.append([nums[i],nums[j],nums[k]])
-                    while j<k and nums[j]==nums[j+1]:
-                        j+=1    
-                    while j<k and nums[k]==nums[k-1]:
-                        k-=1  
-                    j+=1
-                    k-=1
-        return res
+                    ans.append([nums[l], nums[i] , nums[r]])
+                    l+=1 
+                    r-=1
+                    #Skip duplicate values (inner pointers)
+                    while l < r and nums[l] == nums[l - 1]:
+                        l += 1
+                    while l < r and nums[r] == nums[r + 1]:
+                        r -= 1
+        return ans
+                    
+
+
