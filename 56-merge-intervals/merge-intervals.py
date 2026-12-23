@@ -1,16 +1,22 @@
 class Solution:
-    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
-        intervals.sort()
-        
-        merged = []#make res arr
-        res = intervals[0]#make new arr ele and append it to first ele of arr
+    def merge(self, intervals: list[list[int]]) -> list[list[int]]:
+        #[1,3][2,6][8,10][15,18]   [[1,6] []]
+        #       i-1    i
+        #    if num[l][1]>nums[r][0](end>start):
+        #        merge()
+        #    else do nothi   
 
-        for i in range(1,len(intervals)):##since thsi starts from 1
-            if intervals[i][0]<=res[1]:##greedyh choice due to sorting
-                res[1] = max(res[1] , intervals[i][1])#make changes to res as per wish
-            else:
-                merged.append(res)##append res
-                res = intervals[i]##move res poimter along intervals
         
-        merged.append(res)##append the last res as well
-        return merged
+        #merge(i,i+1): new = [nums[i][0] , nums[i+1][1]]
+        #intervals[i] = nums[i+1] 
+        #intervals[i] = new
+        intervals.sort(key=lambda x:x[0])
+        res=  [intervals[0]]
+        
+        for i in range(1,len(intervals)):
+            if intervals[i][0]<=res[-1][1]:
+                res[-1][1] = max(res[-1][1] , intervals[i][1])
+            else:
+                res.append([intervals[i][0] , intervals[i][1]])
+        return res
+
