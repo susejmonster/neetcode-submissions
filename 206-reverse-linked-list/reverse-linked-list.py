@@ -5,11 +5,21 @@
 #         self.next = next
 class Solution:
     def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        curr = head
+        #1->2->3->4->5->
+        #4->5->    1->2->3->
+        #at each i: store prev ;take last of linked list last.next = head,;prev.next = None;i=i.next
         prev = None
-        while curr:
+        curr = head
+        
+        while curr:   
+            
             tmp = curr.next
             curr.next = prev
-            prev = curr
+            
+            prev=curr
             curr=tmp
         return prev
+
+
+
+
