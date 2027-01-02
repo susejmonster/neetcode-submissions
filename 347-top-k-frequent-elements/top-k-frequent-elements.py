@@ -8,8 +8,8 @@ class Solution:
 
         hp = []
         for num, count in freq.items():
-            heapq.heappush(hp, (count, num))   # Sort by `count` (first element)
+            heapq.heappush(hp, (count, num))   
             if len(hp) > k:
-                heapq.heappop(hp)              # Drop the lowest frequency
+                heapq.heappop(hp)              
 
         return [num for count, num in hp]
